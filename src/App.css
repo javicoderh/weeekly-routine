@@ -1,0 +1,121 @@
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-6);
+  min-height: 100vh;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-6);
+}
+
+.app__aside {
+  position: sticky;
+  top: var(--space-6);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-height: calc(100vh - var(--space-6) * 2);
+}
+
+.app__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-2);
+}
+
+.app__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app__brand-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.app__brand-sub {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.app__main {
+  min-width: 0;
+}
+
+.app__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.app__exercises {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.app__section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.app__section-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+}
+
+.app__section-hint {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.app__cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (max-width: 960px) {
+  .app {
+    grid-template-columns: 1fr;
+    padding: var(--space-4);
+    gap: var(--space-4);
+    padding-bottom: var(--space-9);
+  }
+
+  .app__aside {
+    position: static;
+    max-height: none;
+    gap: var(--space-3);
+  }
+
+  .app__brand {
+    padding: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: var(--space-3);
+    padding-bottom: var(--space-9);
+  }
+  .app__section-hint {
+    display: none;
+  }
+}

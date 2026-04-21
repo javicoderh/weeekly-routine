@@ -1,0 +1,140 @@
+.rest-timer__overlay {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-bg) 86%, transparent);
+  backdrop-filter: blur(14px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.rest-timer {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-7) var(--space-6) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  max-width: 360px;
+  width: 100%;
+}
+
+.rest-timer__close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-muted);
+  transition: background 160ms var(--ease), color 160ms var(--ease);
+}
+
+.rest-timer__close:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.rest-timer__label {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+
+.rest-timer__ring {
+  position: relative;
+  width: 260px;
+  height: 260px;
+}
+
+.rest-timer__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rest-timer__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.rest-timer__time {
+  font-family: var(--font-mono);
+  font-size: 5rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-text);
+  font-feature-settings: 'tnum';
+}
+
+.rest-timer__unit {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rest-timer__controls {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.rest-timer__btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 180ms var(--ease),
+    transform 180ms var(--ease);
+}
+
+.rest-timer__btn:hover {
+  background: color-mix(in srgb, var(--timer-accent) 20%, var(--color-surface-2));
+}
+
+.rest-timer__btn:active {
+  transform: scale(0.92);
+}
+
+.rest-timer__btn.is-primary {
+  width: 64px;
+  height: 64px;
+  background: var(--timer-accent);
+  color: var(--color-bg);
+}
+
+.rest-timer__btn.is-primary:hover {
+  background: var(--timer-accent);
+  filter: brightness(1.08);
+}
+
+@media (max-width: 480px) {
+  .rest-timer__ring {
+    width: 220px;
+    height: 220px;
+  }
+  .rest-timer__time {
+    font-size: 4rem;
+  }
+}
